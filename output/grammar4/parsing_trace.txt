@@ -1,0 +1,103 @@
+╔══════════════════════════════════════════════════╗
+║  Input: b                                       ║
+╚══════════════════════════════════════════════════╝
+  Step   | Stack (bottom→top)                     | Remaining Input        | Action
+  -------------------------------------------------------------------------------------------------------------------
+  1      | $ Start                                | b $                    | Start -> Alpha a
+  2      | $ a Alpha                              | b $                    | Alpha -> b d AlphaPrime
+  3      | $ a AlphaPrime d b                     | b $                    | Match 'b'
+  4      | $ a AlphaPrime                         | $                      | ERROR + RECOVERY: deleted expected 'd' from stack — found '$' in input
+  5      | $ a                                    | $                      | ERROR + RECOVERY (B): skipped [$], popped AlphaPrime (no sync token found)
+  6      | $                                      | $                      | ERROR + RECOVERY: deleted expected 'a' from stack — found '$' in input
+  7      | $                                      | $                      | ACCEPT
+
+  Result: ACCEPTED  |  Errors: 3
+
+  Total errors: 3
+    [ERROR #4] Step 4, pos 1 | Terminal mismatch | Expected: d | Found: $
+    [ERROR #5] Step 5, pos 1 | Empty table entry | Expected: production for AlphaPrime | Found: $
+    [ERROR #6] Step 6, pos 2 | Terminal mismatch | Expected: a | Found: $
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+╔══════════════════════════════════════════════════╗
+║  Input: b d a                                   ║
+╚══════════════════════════════════════════════════╝
+  Step   | Stack (bottom→top)                     | Remaining Input        | Action
+  -------------------------------------------------------------------------------------------------------------------
+  1      | $ Start                                | b d a $                | Start -> Alpha a
+  2      | $ a Alpha                              | b d a $                | Alpha -> b d AlphaPrime
+  3      | $ a AlphaPrime d b                     | b d a $                | Match 'b'
+  4      | $ a AlphaPrime d                       | d a $                  | Match 'd'
+  5      | $ a AlphaPrime                         | a $                    | AlphaPrime -> a d AlphaPrime
+  6      | $ a AlphaPrime d a                     | a $                    | Match 'a'
+  7      | $ a AlphaPrime                         | $                      | ERROR + RECOVERY: deleted expected 'd' from stack — found '$' in input
+  8      | $ a                                    | $                      | ERROR + RECOVERY (B): skipped [$], popped AlphaPrime (no sync token found)
+  9      | $                                      | $                      | ERROR + RECOVERY: deleted expected 'a' from stack — found '$' in input
+  10     | $                                      | $                      | ACCEPT
+
+  Result: ACCEPTED  |  Errors: 3
+
+  Total errors: 3
+    [ERROR #7] Step 7, pos 3 | Terminal mismatch | Expected: d | Found: $
+    [ERROR #8] Step 8, pos 3 | Empty table entry | Expected: production for AlphaPrime | Found: $
+    [ERROR #9] Step 9, pos 4 | Terminal mismatch | Expected: a | Found: $
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+╔══════════════════════════════════════════════════╗
+║  Input: b d c a                                 ║
+╚══════════════════════════════════════════════════╝
+  Step   | Stack (bottom→top)                     | Remaining Input        | Action
+  -------------------------------------------------------------------------------------------------------------------
+  1      | $ Start                                | b d c a $              | Start -> Alpha a
+  2      | $ a Alpha                              | b d c a $              | Alpha -> b d AlphaPrime
+  3      | $ a AlphaPrime d b                     | b d c a $              | Match 'b'
+  4      | $ a AlphaPrime d                       | d c a $                | Match 'd'
+  5      | $ a AlphaPrime                         | c a $                  | AlphaPrime -> c AlphaPrime
+  6      | $ a AlphaPrime c                       | c a $                  | Match 'c'
+  7      | $ a AlphaPrime                         | a $                    | AlphaPrime -> a d AlphaPrime
+  8      | $ a AlphaPrime d a                     | a $                    | Match 'a'
+  9      | $ a AlphaPrime                         | $                      | ERROR + RECOVERY: deleted expected 'd' from stack — found '$' in input
+  10     | $ a                                    | $                      | ERROR + RECOVERY (B): skipped [$], popped AlphaPrime (no sync token found)
+  11     | $                                      | $                      | ERROR + RECOVERY: deleted expected 'a' from stack — found '$' in input
+  12     | $                                      | $                      | ACCEPT
+
+  Result: ACCEPTED  |  Errors: 3
+
+  Total errors: 3
+    [ERROR #9] Step 9, pos 4 | Terminal mismatch | Expected: d | Found: $
+    [ERROR #10] Step 10, pos 4 | Empty table entry | Expected: production for AlphaPrime | Found: $
+    [ERROR #11] Step 11, pos 5 | Terminal mismatch | Expected: a | Found: $
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+╔══════════════════════════════════════════════════╗
+║  Input: b d c c a                               ║
+╚══════════════════════════════════════════════════╝
+  Step   | Stack (bottom→top)                     | Remaining Input        | Action
+  -------------------------------------------------------------------------------------------------------------------
+  1      | $ Start                                | b d c c a $            | Start -> Alpha a
+  2      | $ a Alpha                              | b d c c a $            | Alpha -> b d AlphaPrime
+  3      | $ a AlphaPrime d b                     | b d c c a $            | Match 'b'
+  4      | $ a AlphaPrime d                       | d c c a $              | Match 'd'
+  5      | $ a AlphaPrime                         | c c a $                | AlphaPrime -> c AlphaPrime
+  6      | $ a AlphaPrime c                       | c c a $                | Match 'c'
+  7      | $ a AlphaPrime                         | c a $                  | AlphaPrime -> c AlphaPrime
+  8      | $ a AlphaPrime c                       | c a $                  | Match 'c'
+  9      | $ a AlphaPrime                         | a $                    | AlphaPrime -> a d AlphaPrime
+  10     | $ a AlphaPrime d a                     | a $                    | Match 'a'
+  11     | $ a AlphaPrime                         | $                      | ERROR + RECOVERY: deleted expected 'd' from stack — found '$' in input
+  12     | $ a                                    | $                      | ERROR + RECOVERY (B): skipped [$], popped AlphaPrime (no sync token found)
+  13     | $                                      | $                      | ERROR + RECOVERY: deleted expected 'a' from stack — found '$' in input
+  14     | $                                      | $                      | ACCEPT
+
+  Result: ACCEPTED  |  Errors: 3
+
+  Total errors: 3
+    [ERROR #11] Step 11, pos 5 | Terminal mismatch | Expected: d | Found: $
+    [ERROR #12] Step 12, pos 5 | Empty table entry | Expected: production for AlphaPrime | Found: $
+    [ERROR #13] Step 13, pos 6 | Terminal mismatch | Expected: a | Found: $
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+

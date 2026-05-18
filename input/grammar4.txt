@@ -1,0 +1,7 @@
+# Grammar 4: Indirect left recursion
+# Tests: the full indirect left recursion algorithm
+# Start -> Alpha a | b
+# Alpha -> Start d | epsilon
+# This creates indirect recursion: Start -> Alpha a -> Start d a
+Start -> Alpha a | b
+Alpha -> Alpha c | Start d | epsilon

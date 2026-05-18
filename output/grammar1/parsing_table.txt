@@ -1,0 +1,7 @@
+Grammar is LL(1) - no conflicts
+
+  Non-Terminal | a                         | b                         | $                         |
+  --------------------------------------------------------------------------------------------
+  Start    | Start->First Second       | Start->First Second       |                           |
+  First    | First->a                  | First->epsilon            |                           |
+  Second   |                           | Second->b                 |                           |

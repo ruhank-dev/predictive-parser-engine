@@ -1,0 +1,9 @@
+Grammar is LL(1) - no conflicts
+
+  Non-Terminal | (                         | )                         | id                        | +                         | *                         | $                         |
+  --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Expr        | Expr->Term ExprPrime      |                           | Expr->Term ExprPrime      |                           |                           |                           |
+  Term        | Term->Factor TermPrime    |                           | Term->Factor TermPrime    |                           |                           |                           |
+  Factor      | Factor->( Expr )          |                           | Factor->id                |                           |                           |                           |
+  ExprPrime   |                           | ExprPrime->epsilon        |                           | ExprPrime->+ Term ExprPri~|                           | ExprPrime->epsilon        |
+  TermPrime   |                           | TermPrime->epsilon        |                           | TermPrime->epsilon        | TermPrime->* Factor TermP~| TermPrime->epsilon        |

@@ -1,0 +1,5 @@
+# Valid strings for grammar4 (indirect left recursion)
+b
+b d a
+b d c a
+b d c c a

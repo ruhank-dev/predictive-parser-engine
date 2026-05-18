@@ -1,0 +1,47 @@
+--- Parse tree for: "b" ---
+  Start
+  ├── Alpha
+  │   ├── b
+  │   ├── d
+  │   └── AlphaPrime
+  └── a
+
+--- Parse tree for: "b d a" ---
+  Start
+  ├── Alpha
+  │   ├── b
+  │   ├── d
+  │   └── AlphaPrime
+  │       ├── a
+  │       ├── d
+  │       └── AlphaPrime
+  └── a
+
+--- Parse tree for: "b d c a" ---
+  Start
+  ├── Alpha
+  │   ├── b
+  │   ├── d
+  │   └── AlphaPrime
+  │       ├── c
+  │       └── AlphaPrime
+  │           ├── a
+  │           ├── d
+  │           └── AlphaPrime
+  └── a
+
+--- Parse tree for: "b d c c a" ---
+  Start
+  ├── Alpha
+  │   ├── b
+  │   ├── d
+  │   └── AlphaPrime
+  │       ├── c
+  │       └── AlphaPrime
+  │           ├── c
+  │           └── AlphaPrime
+  │               ├── a
+  │               ├── d
+  │               └── AlphaPrime
+  └── a
+

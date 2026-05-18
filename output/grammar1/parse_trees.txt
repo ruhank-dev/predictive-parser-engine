@@ -1,0 +1,14 @@
+--- Parse tree for: "a b" ---
+  Start
+  ├── First
+  │   └── a
+  └── Second
+      └── b
+
+--- Parse tree for: "b" ---
+  Start
+  ├── First
+  │   └── epsilon
+  └── Second
+      └── b
+

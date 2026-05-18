@@ -1,0 +1,203 @@
+╔══════════════════════════════════════════════════╗
+║  Input: id + * id                               ║
+╚══════════════════════════════════════════════════╝
+  Step   | Stack (bottom→top)                     | Remaining Input        | Action
+  -------------------------------------------------------------------------------------------------------------------
+  1      | $ Expr                                 | id + * id $            | Expr -> Term ExprPrime
+  2      | $ ExprPrime Term                       | id + * id $            | Term -> Factor TermPrime
+  3      | $ ExprPrime TermPrime Factor           | id + * id $            | Factor -> id
+  4      | $ ExprPrime TermPrime id               | id + * id $            | Match 'id'
+  5      | $ ExprPrime TermPrime                  | + * id $               | TermPrime -> epsilon
+  6      | $ ExprPrime                            | + * id $               | ExprPrime -> + Term ExprPrime
+  7      | $ ExprPrime Term +                     | + * id $               | Match '+'
+  8      | $ ExprPrime Term                       | id $                   | ERROR + RECOVERY (B): skipped [*], retrying Term with 'id'
+  9      | $ ExprPrime Term                       | id $                   | Term -> Factor TermPrime
+  10     | $ ExprPrime TermPrime Factor           | id $                   | Factor -> id
+  11     | $ ExprPrime TermPrime id               | id $                   | Match 'id'
+  12     | $ ExprPrime TermPrime                  | $                      | TermPrime -> epsilon
+  13     | $ ExprPrime                            | $                      | ExprPrime -> epsilon
+  14     | $                                      | $                      | ACCEPT
+
+  Result: ACCEPTED  |  Errors: 1
+
+  Total errors: 1
+    [ERROR #8] Step 8, pos 2 | Empty table entry | Expected: production for Term | Found: *
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+╔══════════════════════════════════════════════════╗
+║  Input: id + id +                               ║
+╚══════════════════════════════════════════════════╝
+  Step   | Stack (bottom→top)                     | Remaining Input        | Action
+  -------------------------------------------------------------------------------------------------------------------
+  1      | $ Expr                                 | id + id + $            | Expr -> Term ExprPrime
+  2      | $ ExprPrime Term                       | id + id + $            | Term -> Factor TermPrime
+  3      | $ ExprPrime TermPrime Factor           | id + id + $            | Factor -> id
+  4      | $ ExprPrime TermPrime id               | id + id + $            | Match 'id'
+  5      | $ ExprPrime TermPrime                  | + id + $               | TermPrime -> epsilon
+  6      | $ ExprPrime                            | + id + $               | ExprPrime -> + Term ExprPrime
+  7      | $ ExprPrime Term +                     | + id + $               | Match '+'
+  8      | $ ExprPrime Term                       | id + $                 | Term -> Factor TermPrime
+  9      | $ ExprPrime TermPrime Factor           | id + $                 | Factor -> id
+  10     | $ ExprPrime TermPrime id               | id + $                 | Match 'id'
+  11     | $ ExprPrime TermPrime                  | + $                    | TermPrime -> epsilon
+  12     | $ ExprPrime                            | + $                    | ExprPrime -> + Term ExprPrime
+  13     | $ ExprPrime Term +                     | + $                    | Match '+'
+  14     | $ ExprPrime                            | $                      | ERROR + RECOVERY (A): popped Term — '$' in FOLLOW(Term)
+  15     | $ ExprPrime                            | $                      | ExprPrime -> epsilon
+  16     | $                                      | $                      | ACCEPT
+
+  Result: ACCEPTED  |  Errors: 1
+
+  Total errors: 1
+    [ERROR #14] Step 14, pos 4 | Empty table entry | Expected: production for Term | Found: $
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+╔══════════════════════════════════════════════════╗
+║  Input: * id                                    ║
+╚══════════════════════════════════════════════════╝
+  Step   | Stack (bottom→top)                     | Remaining Input        | Action
+  -------------------------------------------------------------------------------------------------------------------
+  1      | $ Expr                                 | id $                   | ERROR + RECOVERY (B): skipped [*], retrying Expr with 'id'
+  2      | $ Expr                                 | id $                   | Expr -> Term ExprPrime
+  3      | $ ExprPrime Term                       | id $                   | Term -> Factor TermPrime
+  4      | $ ExprPrime TermPrime Factor           | id $                   | Factor -> id
+  5      | $ ExprPrime TermPrime id               | id $                   | Match 'id'
+  6      | $ ExprPrime TermPrime                  | $                      | TermPrime -> epsilon
+  7      | $ ExprPrime                            | $                      | ExprPrime -> epsilon
+  8      | $                                      | $                      | ACCEPT
+
+  Result: ACCEPTED  |  Errors: 1
+
+  Total errors: 1
+    [ERROR #1] Step 1, pos 0 | Empty table entry | Expected: production for Expr | Found: *
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+╔══════════════════════════════════════════════════╗
+║  Input: ( id + id                               ║
+╚══════════════════════════════════════════════════╝
+  Step   | Stack (bottom→top)                     | Remaining Input        | Action
+  -------------------------------------------------------------------------------------------------------------------
+  1      | $ Expr                                 | ( id + id $            | Expr -> Term ExprPrime
+  2      | $ ExprPrime Term                       | ( id + id $            | Term -> Factor TermPrime
+  3      | $ ExprPrime TermPrime Factor           | ( id + id $            | Factor -> ( Expr )
+  4      | $ ExprPrime TermPrime ) Expr (         | ( id + id $            | Match '('
+  5      | $ ExprPrime TermPrime ) Expr           | id + id $              | Expr -> Term ExprPrime
+  6      | $ ExprPrime TermPrime ) ExprPrime Term | id + id $              | Term -> Factor TermPrime
+  7      | $ ExprPrime TermPrime ) ExprPrime TermPrime Factor | id + id $              | Factor -> id
+  8      | $ ExprPrime TermPrime ) ExprPrime TermPrime id | id + id $              | Match 'id'
+  9      | $ ExprPrime TermPrime ) ExprPrime TermPrime | + id $                 | TermPrime -> epsilon
+  10     | $ ExprPrime TermPrime ) ExprPrime      | + id $                 | ExprPrime -> + Term ExprPrime
+  11     | $ ExprPrime TermPrime ) ExprPrime Term + | + id $                 | Match '+'
+  12     | $ ExprPrime TermPrime ) ExprPrime Term | id $                   | Term -> Factor TermPrime
+  13     | $ ExprPrime TermPrime ) ExprPrime TermPrime Factor | id $                   | Factor -> id
+  14     | $ ExprPrime TermPrime ) ExprPrime TermPrime id | id $                   | Match 'id'
+  15     | $ ExprPrime TermPrime ) ExprPrime TermPrime | $                      | TermPrime -> epsilon
+  16     | $ ExprPrime TermPrime ) ExprPrime      | $                      | ExprPrime -> epsilon
+  17     | $ ExprPrime TermPrime                  | $                      | ERROR + RECOVERY: deleted expected ')' from stack — found '$' in input
+  18     | $ ExprPrime TermPrime                  | $                      | TermPrime -> epsilon
+  19     | $ ExprPrime                            | $                      | ExprPrime -> epsilon
+  20     | $                                      | $                      | ACCEPT
+
+  Result: ACCEPTED  |  Errors: 1
+
+  Total errors: 1
+    [ERROR #17] Step 17, pos 4 | Terminal mismatch | Expected: ) | Found: $
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+╔══════════════════════════════════════════════════╗
+║  Input: id id                                   ║
+╚══════════════════════════════════════════════════╝
+  Step   | Stack (bottom→top)                     | Remaining Input        | Action
+  -------------------------------------------------------------------------------------------------------------------
+  1      | $ Expr                                 | id id $                | Expr -> Term ExprPrime
+  2      | $ ExprPrime Term                       | id id $                | Term -> Factor TermPrime
+  3      | $ ExprPrime TermPrime Factor           | id id $                | Factor -> id
+  4      | $ ExprPrime TermPrime id               | id id $                | Match 'id'
+  5      | $ ExprPrime                            | $                      | ERROR + RECOVERY (B): skipped [id], popped TermPrime — '$' in FOLLOW
+  6      | $ ExprPrime                            | $                      | ExprPrime -> epsilon
+  7      | $                                      | $                      | ACCEPT
+
+  Result: ACCEPTED  |  Errors: 1
+
+  Total errors: 1
+    [ERROR #5] Step 5, pos 1 | Empty table entry | Expected: production for TermPrime | Found: id
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+╔══════════════════════════════════════════════════╗
+║  Input: +                                       ║
+╚══════════════════════════════════════════════════╝
+  Step   | Stack (bottom→top)                     | Remaining Input        | Action
+  -------------------------------------------------------------------------------------------------------------------
+  1      | $                                      | $                      | ERROR + RECOVERY (B): skipped [+], popped Expr — '$' in FOLLOW
+  2      | $                                      | $                      | ACCEPT
+
+  Result: ACCEPTED  |  Errors: 1
+
+  Total errors: 1
+    [ERROR #1] Step 1, pos 0 | Empty table entry | Expected: production for Expr | Found: +
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+╔══════════════════════════════════════════════════╗
+║  Input: ( )                                     ║
+╚══════════════════════════════════════════════════╝
+  Step   | Stack (bottom→top)                     | Remaining Input        | Action
+  -------------------------------------------------------------------------------------------------------------------
+  1      | $ Expr                                 | ( ) $                  | Expr -> Term ExprPrime
+  2      | $ ExprPrime Term                       | ( ) $                  | Term -> Factor TermPrime
+  3      | $ ExprPrime TermPrime Factor           | ( ) $                  | Factor -> ( Expr )
+  4      | $ ExprPrime TermPrime ) Expr (         | ( ) $                  | Match '('
+  5      | $ ExprPrime TermPrime )                | ) $                    | ERROR + RECOVERY (A): popped Expr — ')' in FOLLOW(Expr)
+  6      | $ ExprPrime TermPrime )                | ) $                    | Match ')'
+  7      | $ ExprPrime TermPrime                  | $                      | TermPrime -> epsilon
+  8      | $ ExprPrime                            | $                      | ExprPrime -> epsilon
+  9      | $                                      | $                      | ACCEPT
+
+  Result: ACCEPTED  |  Errors: 1
+
+  Total errors: 1
+    [ERROR #5] Step 5, pos 1 | Empty table entry | Expected: production for Expr | Found: )
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+╔══════════════════════════════════════════════════╗
+║  Input: id + ( id * )                           ║
+╚══════════════════════════════════════════════════╝
+  Step   | Stack (bottom→top)                     | Remaining Input        | Action
+  -------------------------------------------------------------------------------------------------------------------
+  1      | $ Expr                                 | id + ( id * ) $        | Expr -> Term ExprPrime
+  2      | $ ExprPrime Term                       | id + ( id * ) $        | Term -> Factor TermPrime
+  3      | $ ExprPrime TermPrime Factor           | id + ( id * ) $        | Factor -> id
+  4      | $ ExprPrime TermPrime id               | id + ( id * ) $        | Match 'id'
+  5      | $ ExprPrime TermPrime                  | + ( id * ) $           | TermPrime -> epsilon
+  6      | $ ExprPrime                            | + ( id * ) $           | ExprPrime -> + Term ExprPrime
+  7      | $ ExprPrime Term +                     | + ( id * ) $           | Match '+'
+  8      | $ ExprPrime Term                       | ( id * ) $             | Term -> Factor TermPrime
+  9      | $ ExprPrime TermPrime Factor           | ( id * ) $             | Factor -> ( Expr )
+  10     | $ ExprPrime TermPrime ) Expr (         | ( id * ) $             | Match '('
+  11     | $ ExprPrime TermPrime ) Expr           | id * ) $               | Expr -> Term ExprPrime
+  12     | $ ExprPrime TermPrime ) ExprPrime Term | id * ) $               | Term -> Factor TermPrime
+  13     | $ ExprPrime TermPrime ) ExprPrime TermPrime Factor | id * ) $               | Factor -> id
+  14     | $ ExprPrime TermPrime ) ExprPrime TermPrime id | id * ) $               | Match 'id'
+  15     | $ ExprPrime TermPrime ) ExprPrime TermPrime | * ) $                  | TermPrime -> * Factor TermPrime
+  16     | $ ExprPrime TermPrime ) ExprPrime TermPrime Factor * | * ) $                  | Match '*'
+  17     | $ ExprPrime TermPrime ) ExprPrime TermPrime | ) $                    | ERROR + RECOVERY (A): popped Factor — ')' in FOLLOW(Factor)
+  18     | $ ExprPrime TermPrime ) ExprPrime TermPrime | ) $                    | TermPrime -> epsilon
+  19     | $ ExprPrime TermPrime ) ExprPrime      | ) $                    | ExprPrime -> epsilon
+  20     | $ ExprPrime TermPrime )                | ) $                    | Match ')'
+  21     | $ ExprPrime TermPrime                  | $                      | TermPrime -> epsilon
+  22     | $ ExprPrime                            | $                      | ExprPrime -> epsilon
+  23     | $                                      | $                      | ACCEPT
+
+  Result: ACCEPTED  |  Errors: 1
+
+  Total errors: 1
+    [ERROR #17] Step 17, pos 5 | Empty table entry | Expected: production for Factor | Found: )
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+

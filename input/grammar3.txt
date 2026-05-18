@@ -1,0 +1,6 @@
+# Grammar 3: Statement grammar (dangling-else problem)
+# Tests: left factoring
+# Both Stmt alternatives start with "if Cond then Stmt"
+# Left factoring extracts that common prefix
+Stmt -> if Cond then Stmt else Stmt | if Cond then Stmt | assign
+Cond -> id

@@ -1,0 +1,126 @@
+--- Parse tree for: "id + * id" ---
+  Expr
+  ├── Term
+  │   ├── Factor
+  │   │   └── id
+  │   └── TermPrime
+  │       └── epsilon
+  └── ExprPrime
+      ├── +
+      ├── Term
+      │   ├── Factor
+      │   │   └── id
+      │   └── TermPrime
+      │       └── epsilon
+      └── ExprPrime
+          └── epsilon
+
+--- Parse tree for: "id + id +" ---
+  Expr
+  ├── Term
+  │   ├── Factor
+  │   │   └── id
+  │   └── TermPrime
+  │       └── epsilon
+  └── ExprPrime
+      ├── +
+      ├── Term
+      │   ├── Factor
+      │   │   └── id
+      │   └── TermPrime
+      │       └── epsilon
+      └── ExprPrime
+          ├── +
+          ├── Term
+          └── ExprPrime
+              └── epsilon
+
+--- Parse tree for: "* id" ---
+  Expr
+  ├── Term
+  │   ├── Factor
+  │   │   └── id
+  │   └── TermPrime
+  │       └── epsilon
+  └── ExprPrime
+      └── epsilon
+
+--- Parse tree for: "( id + id" ---
+  Expr
+  ├── Term
+  │   ├── Factor
+  │   │   ├── (
+  │   │   ├── Expr
+  │   │   │   ├── Term
+  │   │   │   │   ├── Factor
+  │   │   │   │   │   └── id
+  │   │   │   │   └── TermPrime
+  │   │   │   │       └── epsilon
+  │   │   │   └── ExprPrime
+  │   │   │       ├── +
+  │   │   │       ├── Term
+  │   │   │       │   ├── Factor
+  │   │   │       │   │   └── id
+  │   │   │       │   └── TermPrime
+  │   │   │       │       └── epsilon
+  │   │   │       └── ExprPrime
+  │   │   │           └── epsilon
+  │   │   └── )
+  │   └── TermPrime
+  │       └── epsilon
+  └── ExprPrime
+      └── epsilon
+
+--- Parse tree for: "id id" ---
+  Expr
+  ├── Term
+  │   ├── Factor
+  │   │   └── id
+  │   └── TermPrime
+  └── ExprPrime
+      └── epsilon
+
+--- Parse tree for: "+" ---
+  Expr
+
+--- Parse tree for: "( )" ---
+  Expr
+  ├── Term
+  │   ├── Factor
+  │   │   ├── (
+  │   │   ├── Expr
+  │   │   └── )
+  │   └── TermPrime
+  │       └── epsilon
+  └── ExprPrime
+      └── epsilon
+
+--- Parse tree for: "id + ( id * )" ---
+  Expr
+  ├── Term
+  │   ├── Factor
+  │   │   └── id
+  │   └── TermPrime
+  │       └── epsilon
+  └── ExprPrime
+      ├── +
+      ├── Term
+      │   ├── Factor
+      │   │   ├── (
+      │   │   ├── Expr
+      │   │   │   ├── Term
+      │   │   │   │   ├── Factor
+      │   │   │   │   │   └── id
+      │   │   │   │   └── TermPrime
+      │   │   │   │       ├── *
+      │   │   │   │       ├── Factor
+      │   │   │   │       └── TermPrime
+      │   │   │   │           └── epsilon
+      │   │   │   └── ExprPrime
+      │   │   │       └── epsilon
+      │   │   └── )
+      │   └── TermPrime
+      │       └── epsilon
+      └── ExprPrime
+          └── epsilon
+

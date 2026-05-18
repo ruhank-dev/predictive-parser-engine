@@ -1,0 +1,342 @@
+╔══════════════════════════════════════════════════╗
+║  Input: id                                      ║
+╚══════════════════════════════════════════════════╝
+  Step   | Stack (bottom→top)                     | Remaining Input        | Action
+  -------------------------------------------------------------------------------------------------------------------
+  1      | $ Expr                                 | id $                   | Expr -> Term ExprPrime
+  2      | $ ExprPrime Term                       | id $                   | Term -> Factor TermPrime
+  3      | $ ExprPrime TermPrime Factor           | id $                   | Factor -> id
+  4      | $ ExprPrime TermPrime id               | id $                   | Match 'id'
+  5      | $ ExprPrime TermPrime                  | $                      | TermPrime -> epsilon
+  6      | $ ExprPrime                            | $                      | ExprPrime -> epsilon
+  7      | $                                      | $                      | ACCEPT
+
+  Result: ACCEPTED  |  Errors: 0
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+╔══════════════════════════════════════════════════╗
+║  Input: id + id                                 ║
+╚══════════════════════════════════════════════════╝
+  Step   | Stack (bottom→top)                     | Remaining Input        | Action
+  -------------------------------------------------------------------------------------------------------------------
+  1      | $ Expr                                 | id + id $              | Expr -> Term ExprPrime
+  2      | $ ExprPrime Term                       | id + id $              | Term -> Factor TermPrime
+  3      | $ ExprPrime TermPrime Factor           | id + id $              | Factor -> id
+  4      | $ ExprPrime TermPrime id               | id + id $              | Match 'id'
+  5      | $ ExprPrime TermPrime                  | + id $                 | TermPrime -> epsilon
+  6      | $ ExprPrime                            | + id $                 | ExprPrime -> + Term ExprPrime
+  7      | $ ExprPrime Term +                     | + id $                 | Match '+'
+  8      | $ ExprPrime Term                       | id $                   | Term -> Factor TermPrime
+  9      | $ ExprPrime TermPrime Factor           | id $                   | Factor -> id
+  10     | $ ExprPrime TermPrime id               | id $                   | Match 'id'
+  11     | $ ExprPrime TermPrime                  | $                      | TermPrime -> epsilon
+  12     | $ ExprPrime                            | $                      | ExprPrime -> epsilon
+  13     | $                                      | $                      | ACCEPT
+
+  Result: ACCEPTED  |  Errors: 0
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+╔══════════════════════════════════════════════════╗
+║  Input: id * id                                 ║
+╚══════════════════════════════════════════════════╝
+  Step   | Stack (bottom→top)                     | Remaining Input        | Action
+  -------------------------------------------------------------------------------------------------------------------
+  1      | $ Expr                                 | id * id $              | Expr -> Term ExprPrime
+  2      | $ ExprPrime Term                       | id * id $              | Term -> Factor TermPrime
+  3      | $ ExprPrime TermPrime Factor           | id * id $              | Factor -> id
+  4      | $ ExprPrime TermPrime id               | id * id $              | Match 'id'
+  5      | $ ExprPrime TermPrime                  | * id $                 | TermPrime -> * Factor TermPrime
+  6      | $ ExprPrime TermPrime Factor *         | * id $                 | Match '*'
+  7      | $ ExprPrime TermPrime Factor           | id $                   | Factor -> id
+  8      | $ ExprPrime TermPrime id               | id $                   | Match 'id'
+  9      | $ ExprPrime TermPrime                  | $                      | TermPrime -> epsilon
+  10     | $ ExprPrime                            | $                      | ExprPrime -> epsilon
+  11     | $                                      | $                      | ACCEPT
+
+  Result: ACCEPTED  |  Errors: 0
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+╔══════════════════════════════════════════════════╗
+║  Input: id + id * id                            ║
+╚══════════════════════════════════════════════════╝
+  Step   | Stack (bottom→top)                     | Remaining Input        | Action
+  -------------------------------------------------------------------------------------------------------------------
+  1      | $ Expr                                 | id + id * id $         | Expr -> Term ExprPrime
+  2      | $ ExprPrime Term                       | id + id * id $         | Term -> Factor TermPrime
+  3      | $ ExprPrime TermPrime Factor           | id + id * id $         | Factor -> id
+  4      | $ ExprPrime TermPrime id               | id + id * id $         | Match 'id'
+  5      | $ ExprPrime TermPrime                  | + id * id $            | TermPrime -> epsilon
+  6      | $ ExprPrime                            | + id * id $            | ExprPrime -> + Term ExprPrime
+  7      | $ ExprPrime Term +                     | + id * id $            | Match '+'
+  8      | $ ExprPrime Term                       | id * id $              | Term -> Factor TermPrime
+  9      | $ ExprPrime TermPrime Factor           | id * id $              | Factor -> id
+  10     | $ ExprPrime TermPrime id               | id * id $              | Match 'id'
+  11     | $ ExprPrime TermPrime                  | * id $                 | TermPrime -> * Factor TermPrime
+  12     | $ ExprPrime TermPrime Factor *         | * id $                 | Match '*'
+  13     | $ ExprPrime TermPrime Factor           | id $                   | Factor -> id
+  14     | $ ExprPrime TermPrime id               | id $                   | Match 'id'
+  15     | $ ExprPrime TermPrime                  | $                      | TermPrime -> epsilon
+  16     | $ ExprPrime                            | $                      | ExprPrime -> epsilon
+  17     | $                                      | $                      | ACCEPT
+
+  Result: ACCEPTED  |  Errors: 0
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+╔══════════════════════════════════════════════════╗
+║  Input: ( id + id ) * id                        ║
+╚══════════════════════════════════════════════════╝
+  Step   | Stack (bottom→top)                     | Remaining Input        | Action
+  -------------------------------------------------------------------------------------------------------------------
+  1      | $ Expr                                 | ( id + id ) * id $     | Expr -> Term ExprPrime
+  2      | $ ExprPrime Term                       | ( id + id ) * id $     | Term -> Factor TermPrime
+  3      | $ ExprPrime TermPrime Factor           | ( id + id ) * id $     | Factor -> ( Expr )
+  4      | $ ExprPrime TermPrime ) Expr (         | ( id + id ) * id $     | Match '('
+  5      | $ ExprPrime TermPrime ) Expr           | id + id ) * id $       | Expr -> Term ExprPrime
+  6      | $ ExprPrime TermPrime ) ExprPrime Term | id + id ) * id $       | Term -> Factor TermPrime
+  7      | $ ExprPrime TermPrime ) ExprPrime TermPrime Factor | id + id ) * id $       | Factor -> id
+  8      | $ ExprPrime TermPrime ) ExprPrime TermPrime id | id + id ) * id $       | Match 'id'
+  9      | $ ExprPrime TermPrime ) ExprPrime TermPrime | + id ) * id $          | TermPrime -> epsilon
+  10     | $ ExprPrime TermPrime ) ExprPrime      | + id ) * id $          | ExprPrime -> + Term ExprPrime
+  11     | $ ExprPrime TermPrime ) ExprPrime Term + | + id ) * id $          | Match '+'
+  12     | $ ExprPrime TermPrime ) ExprPrime Term | id ) * id $            | Term -> Factor TermPrime
+  13     | $ ExprPrime TermPrime ) ExprPrime TermPrime Factor | id ) * id $            | Factor -> id
+  14     | $ ExprPrime TermPrime ) ExprPrime TermPrime id | id ) * id $            | Match 'id'
+  15     | $ ExprPrime TermPrime ) ExprPrime TermPrime | ) * id $               | TermPrime -> epsilon
+  16     | $ ExprPrime TermPrime ) ExprPrime      | ) * id $               | ExprPrime -> epsilon
+  17     | $ ExprPrime TermPrime )                | ) * id $               | Match ')'
+  18     | $ ExprPrime TermPrime                  | * id $                 | TermPrime -> * Factor TermPrime
+  19     | $ ExprPrime TermPrime Factor *         | * id $                 | Match '*'
+  20     | $ ExprPrime TermPrime Factor           | id $                   | Factor -> id
+  21     | $ ExprPrime TermPrime id               | id $                   | Match 'id'
+  22     | $ ExprPrime TermPrime                  | $                      | TermPrime -> epsilon
+  23     | $ ExprPrime                            | $                      | ExprPrime -> epsilon
+  24     | $                                      | $                      | ACCEPT
+
+  Result: ACCEPTED  |  Errors: 0
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+╔══════════════════════════════════════════════════╗
+║  Input: id * id + id                            ║
+╚══════════════════════════════════════════════════╝
+  Step   | Stack (bottom→top)                     | Remaining Input        | Action
+  -------------------------------------------------------------------------------------------------------------------
+  1      | $ Expr                                 | id * id + id $         | Expr -> Term ExprPrime
+  2      | $ ExprPrime Term                       | id * id + id $         | Term -> Factor TermPrime
+  3      | $ ExprPrime TermPrime Factor           | id * id + id $         | Factor -> id
+  4      | $ ExprPrime TermPrime id               | id * id + id $         | Match 'id'
+  5      | $ ExprPrime TermPrime                  | * id + id $            | TermPrime -> * Factor TermPrime
+  6      | $ ExprPrime TermPrime Factor *         | * id + id $            | Match '*'
+  7      | $ ExprPrime TermPrime Factor           | id + id $              | Factor -> id
+  8      | $ ExprPrime TermPrime id               | id + id $              | Match 'id'
+  9      | $ ExprPrime TermPrime                  | + id $                 | TermPrime -> epsilon
+  10     | $ ExprPrime                            | + id $                 | ExprPrime -> + Term ExprPrime
+  11     | $ ExprPrime Term +                     | + id $                 | Match '+'
+  12     | $ ExprPrime Term                       | id $                   | Term -> Factor TermPrime
+  13     | $ ExprPrime TermPrime Factor           | id $                   | Factor -> id
+  14     | $ ExprPrime TermPrime id               | id $                   | Match 'id'
+  15     | $ ExprPrime TermPrime                  | $                      | TermPrime -> epsilon
+  16     | $ ExprPrime                            | $                      | ExprPrime -> epsilon
+  17     | $                                      | $                      | ACCEPT
+
+  Result: ACCEPTED  |  Errors: 0
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+╔══════════════════════════════════════════════════╗
+║  Input: ( id )                                  ║
+╚══════════════════════════════════════════════════╝
+  Step   | Stack (bottom→top)                     | Remaining Input        | Action
+  -------------------------------------------------------------------------------------------------------------------
+  1      | $ Expr                                 | ( id ) $               | Expr -> Term ExprPrime
+  2      | $ ExprPrime Term                       | ( id ) $               | Term -> Factor TermPrime
+  3      | $ ExprPrime TermPrime Factor           | ( id ) $               | Factor -> ( Expr )
+  4      | $ ExprPrime TermPrime ) Expr (         | ( id ) $               | Match '('
+  5      | $ ExprPrime TermPrime ) Expr           | id ) $                 | Expr -> Term ExprPrime
+  6      | $ ExprPrime TermPrime ) ExprPrime Term | id ) $                 | Term -> Factor TermPrime
+  7      | $ ExprPrime TermPrime ) ExprPrime TermPrime Factor | id ) $                 | Factor -> id
+  8      | $ ExprPrime TermPrime ) ExprPrime TermPrime id | id ) $                 | Match 'id'
+  9      | $ ExprPrime TermPrime ) ExprPrime TermPrime | ) $                    | TermPrime -> epsilon
+  10     | $ ExprPrime TermPrime ) ExprPrime      | ) $                    | ExprPrime -> epsilon
+  11     | $ ExprPrime TermPrime )                | ) $                    | Match ')'
+  12     | $ ExprPrime TermPrime                  | $                      | TermPrime -> epsilon
+  13     | $ ExprPrime                            | $                      | ExprPrime -> epsilon
+  14     | $                                      | $                      | ACCEPT
+
+  Result: ACCEPTED  |  Errors: 0
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+╔══════════════════════════════════════════════════╗
+║  Input: ( id + id )                             ║
+╚══════════════════════════════════════════════════╝
+  Step   | Stack (bottom→top)                     | Remaining Input        | Action
+  -------------------------------------------------------------------------------------------------------------------
+  1      | $ Expr                                 | ( id + id ) $          | Expr -> Term ExprPrime
+  2      | $ ExprPrime Term                       | ( id + id ) $          | Term -> Factor TermPrime
+  3      | $ ExprPrime TermPrime Factor           | ( id + id ) $          | Factor -> ( Expr )
+  4      | $ ExprPrime TermPrime ) Expr (         | ( id + id ) $          | Match '('
+  5      | $ ExprPrime TermPrime ) Expr           | id + id ) $            | Expr -> Term ExprPrime
+  6      | $ ExprPrime TermPrime ) ExprPrime Term | id + id ) $            | Term -> Factor TermPrime
+  7      | $ ExprPrime TermPrime ) ExprPrime TermPrime Factor | id + id ) $            | Factor -> id
+  8      | $ ExprPrime TermPrime ) ExprPrime TermPrime id | id + id ) $            | Match 'id'
+  9      | $ ExprPrime TermPrime ) ExprPrime TermPrime | + id ) $               | TermPrime -> epsilon
+  10     | $ ExprPrime TermPrime ) ExprPrime      | + id ) $               | ExprPrime -> + Term ExprPrime
+  11     | $ ExprPrime TermPrime ) ExprPrime Term + | + id ) $               | Match '+'
+  12     | $ ExprPrime TermPrime ) ExprPrime Term | id ) $                 | Term -> Factor TermPrime
+  13     | $ ExprPrime TermPrime ) ExprPrime TermPrime Factor | id ) $                 | Factor -> id
+  14     | $ ExprPrime TermPrime ) ExprPrime TermPrime id | id ) $                 | Match 'id'
+  15     | $ ExprPrime TermPrime ) ExprPrime TermPrime | ) $                    | TermPrime -> epsilon
+  16     | $ ExprPrime TermPrime ) ExprPrime      | ) $                    | ExprPrime -> epsilon
+  17     | $ ExprPrime TermPrime )                | ) $                    | Match ')'
+  18     | $ ExprPrime TermPrime                  | $                      | TermPrime -> epsilon
+  19     | $ ExprPrime                            | $                      | ExprPrime -> epsilon
+  20     | $                                      | $                      | ACCEPT
+
+  Result: ACCEPTED  |  Errors: 0
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+╔══════════════════════════════════════════════════╗
+║  Input: id + id + id                            ║
+╚══════════════════════════════════════════════════╝
+  Step   | Stack (bottom→top)                     | Remaining Input        | Action
+  -------------------------------------------------------------------------------------------------------------------
+  1      | $ Expr                                 | id + id + id $         | Expr -> Term ExprPrime
+  2      | $ ExprPrime Term                       | id + id + id $         | Term -> Factor TermPrime
+  3      | $ ExprPrime TermPrime Factor           | id + id + id $         | Factor -> id
+  4      | $ ExprPrime TermPrime id               | id + id + id $         | Match 'id'
+  5      | $ ExprPrime TermPrime                  | + id + id $            | TermPrime -> epsilon
+  6      | $ ExprPrime                            | + id + id $            | ExprPrime -> + Term ExprPrime
+  7      | $ ExprPrime Term +                     | + id + id $            | Match '+'
+  8      | $ ExprPrime Term                       | id + id $              | Term -> Factor TermPrime
+  9      | $ ExprPrime TermPrime Factor           | id + id $              | Factor -> id
+  10     | $ ExprPrime TermPrime id               | id + id $              | Match 'id'
+  11     | $ ExprPrime TermPrime                  | + id $                 | TermPrime -> epsilon
+  12     | $ ExprPrime                            | + id $                 | ExprPrime -> + Term ExprPrime
+  13     | $ ExprPrime Term +                     | + id $                 | Match '+'
+  14     | $ ExprPrime Term                       | id $                   | Term -> Factor TermPrime
+  15     | $ ExprPrime TermPrime Factor           | id $                   | Factor -> id
+  16     | $ ExprPrime TermPrime id               | id $                   | Match 'id'
+  17     | $ ExprPrime TermPrime                  | $                      | TermPrime -> epsilon
+  18     | $ ExprPrime                            | $                      | ExprPrime -> epsilon
+  19     | $                                      | $                      | ACCEPT
+
+  Result: ACCEPTED  |  Errors: 0
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+╔══════════════════════════════════════════════════╗
+║  Input: id * id * id                            ║
+╚══════════════════════════════════════════════════╝
+  Step   | Stack (bottom→top)                     | Remaining Input        | Action
+  -------------------------------------------------------------------------------------------------------------------
+  1      | $ Expr                                 | id * id * id $         | Expr -> Term ExprPrime
+  2      | $ ExprPrime Term                       | id * id * id $         | Term -> Factor TermPrime
+  3      | $ ExprPrime TermPrime Factor           | id * id * id $         | Factor -> id
+  4      | $ ExprPrime TermPrime id               | id * id * id $         | Match 'id'
+  5      | $ ExprPrime TermPrime                  | * id * id $            | TermPrime -> * Factor TermPrime
+  6      | $ ExprPrime TermPrime Factor *         | * id * id $            | Match '*'
+  7      | $ ExprPrime TermPrime Factor           | id * id $              | Factor -> id
+  8      | $ ExprPrime TermPrime id               | id * id $              | Match 'id'
+  9      | $ ExprPrime TermPrime                  | * id $                 | TermPrime -> * Factor TermPrime
+  10     | $ ExprPrime TermPrime Factor *         | * id $                 | Match '*'
+  11     | $ ExprPrime TermPrime Factor           | id $                   | Factor -> id
+  12     | $ ExprPrime TermPrime id               | id $                   | Match 'id'
+  13     | $ ExprPrime TermPrime                  | $                      | TermPrime -> epsilon
+  14     | $ ExprPrime                            | $                      | ExprPrime -> epsilon
+  15     | $                                      | $                      | ACCEPT
+
+  Result: ACCEPTED  |  Errors: 0
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+╔══════════════════════════════════════════════════╗
+║  Input: ( id * id + id ) * ( id + id )          ║
+╚══════════════════════════════════════════════════╝
+  Step   | Stack (bottom→top)                     | Remaining Input        | Action
+  -------------------------------------------------------------------------------------------------------------------
+  1      | $ Expr                                 | ( id * id + id ) * ( id + id ) $ | Expr -> Term ExprPrime
+  2      | $ ExprPrime Term                       | ( id * id + id ) * ( id + id ) $ | Term -> Factor TermPrime
+  3      | $ ExprPrime TermPrime Factor           | ( id * id + id ) * ( id + id ) $ | Factor -> ( Expr )
+  4      | $ ExprPrime TermPrime ) Expr (         | ( id * id + id ) * ( id + id ) $ | Match '('
+  5      | $ ExprPrime TermPrime ) Expr           | id * id + id ) * ( id + id ) $ | Expr -> Term ExprPrime
+  6      | $ ExprPrime TermPrime ) ExprPrime Term | id * id + id ) * ( id + id ) $ | Term -> Factor TermPrime
+  7      | $ ExprPrime TermPrime ) ExprPrime TermPrime Factor | id * id + id ) * ( id + id ) $ | Factor -> id
+  8      | $ ExprPrime TermPrime ) ExprPrime TermPrime id | id * id + id ) * ( id + id ) $ | Match 'id'
+  9      | $ ExprPrime TermPrime ) ExprPrime TermPrime | * id + id ) * ( id + id ) $ | TermPrime -> * Factor TermPrime
+  10     | $ ExprPrime TermPrime ) ExprPrime TermPrime Factor * | * id + id ) * ( id + id ) $ | Match '*'
+  11     | $ ExprPrime TermPrime ) ExprPrime TermPrime Factor | id + id ) * ( id + id ) $ | Factor -> id
+  12     | $ ExprPrime TermPrime ) ExprPrime TermPrime id | id + id ) * ( id + id ) $ | Match 'id'
+  13     | $ ExprPrime TermPrime ) ExprPrime TermPrime | + id ) * ( id + id ) $ | TermPrime -> epsilon
+  14     | $ ExprPrime TermPrime ) ExprPrime      | + id ) * ( id + id ) $ | ExprPrime -> + Term ExprPrime
+  15     | $ ExprPrime TermPrime ) ExprPrime Term + | + id ) * ( id + id ) $ | Match '+'
+  16     | $ ExprPrime TermPrime ) ExprPrime Term | id ) * ( id + id ) $   | Term -> Factor TermPrime
+  17     | $ ExprPrime TermPrime ) ExprPrime TermPrime Factor | id ) * ( id + id ) $   | Factor -> id
+  18     | $ ExprPrime TermPrime ) ExprPrime TermPrime id | id ) * ( id + id ) $   | Match 'id'
+  19     | $ ExprPrime TermPrime ) ExprPrime TermPrime | ) * ( id + id ) $      | TermPrime -> epsilon
+  20     | $ ExprPrime TermPrime ) ExprPrime      | ) * ( id + id ) $      | ExprPrime -> epsilon
+  21     | $ ExprPrime TermPrime )                | ) * ( id + id ) $      | Match ')'
+  22     | $ ExprPrime TermPrime                  | * ( id + id ) $        | TermPrime -> * Factor TermPrime
+  23     | $ ExprPrime TermPrime Factor *         | * ( id + id ) $        | Match '*'
+  24     | $ ExprPrime TermPrime Factor           | ( id + id ) $          | Factor -> ( Expr )
+  25     | $ ExprPrime TermPrime ) Expr (         | ( id + id ) $          | Match '('
+  26     | $ ExprPrime TermPrime ) Expr           | id + id ) $            | Expr -> Term ExprPrime
+  27     | $ ExprPrime TermPrime ) ExprPrime Term | id + id ) $            | Term -> Factor TermPrime
+  28     | $ ExprPrime TermPrime ) ExprPrime TermPrime Factor | id + id ) $            | Factor -> id
+  29     | $ ExprPrime TermPrime ) ExprPrime TermPrime id | id + id ) $            | Match 'id'
+  30     | $ ExprPrime TermPrime ) ExprPrime TermPrime | + id ) $               | TermPrime -> epsilon
+  31     | $ ExprPrime TermPrime ) ExprPrime      | + id ) $               | ExprPrime -> + Term ExprPrime
+  32     | $ ExprPrime TermPrime ) ExprPrime Term + | + id ) $               | Match '+'
+  33     | $ ExprPrime TermPrime ) ExprPrime Term | id ) $                 | Term -> Factor TermPrime
+  34     | $ ExprPrime TermPrime ) ExprPrime TermPrime Factor | id ) $                 | Factor -> id
+  35     | $ ExprPrime TermPrime ) ExprPrime TermPrime id | id ) $                 | Match 'id'
+  36     | $ ExprPrime TermPrime ) ExprPrime TermPrime | ) $                    | TermPrime -> epsilon
+  37     | $ ExprPrime TermPrime ) ExprPrime      | ) $                    | ExprPrime -> epsilon
+  38     | $ ExprPrime TermPrime )                | ) $                    | Match ')'
+  39     | $ ExprPrime TermPrime                  | $                      | TermPrime -> epsilon
+  40     | $ ExprPrime                            | $                      | ExprPrime -> epsilon
+  41     | $                                      | $                      | ACCEPT
+
+  Result: ACCEPTED  |  Errors: 0
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+╔══════════════════════════════════════════════════╗
+║  Input: id + ( id * id )                        ║
+╚══════════════════════════════════════════════════╝
+  Step   | Stack (bottom→top)                     | Remaining Input        | Action
+  -------------------------------------------------------------------------------------------------------------------
+  1      | $ Expr                                 | id + ( id * id ) $     | Expr -> Term ExprPrime
+  2      | $ ExprPrime Term                       | id + ( id * id ) $     | Term -> Factor TermPrime
+  3      | $ ExprPrime TermPrime Factor           | id + ( id * id ) $     | Factor -> id
+  4      | $ ExprPrime TermPrime id               | id + ( id * id ) $     | Match 'id'
+  5      | $ ExprPrime TermPrime                  | + ( id * id ) $        | TermPrime -> epsilon
+  6      | $ ExprPrime                            | + ( id * id ) $        | ExprPrime -> + Term ExprPrime
+  7      | $ ExprPrime Term +                     | + ( id * id ) $        | Match '+'
+  8      | $ ExprPrime Term                       | ( id * id ) $          | Term -> Factor TermPrime
+  9      | $ ExprPrime TermPrime Factor           | ( id * id ) $          | Factor -> ( Expr )
+  10     | $ ExprPrime TermPrime ) Expr (         | ( id * id ) $          | Match '('
+  11     | $ ExprPrime TermPrime ) Expr           | id * id ) $            | Expr -> Term ExprPrime
+  12     | $ ExprPrime TermPrime ) ExprPrime Term | id * id ) $            | Term -> Factor TermPrime
+  13     | $ ExprPrime TermPrime ) ExprPrime TermPrime Factor | id * id ) $            | Factor -> id
+  14     | $ ExprPrime TermPrime ) ExprPrime TermPrime id | id * id ) $            | Match 'id'
+  15     | $ ExprPrime TermPrime ) ExprPrime TermPrime | * id ) $               | TermPrime -> * Factor TermPrime
+  16     | $ ExprPrime TermPrime ) ExprPrime TermPrime Factor * | * id ) $               | Match '*'
+  17     | $ ExprPrime TermPrime ) ExprPrime TermPrime Factor | id ) $                 | Factor -> id
+  18     | $ ExprPrime TermPrime ) ExprPrime TermPrime id | id ) $                 | Match 'id'
+  19     | $ ExprPrime TermPrime ) ExprPrime TermPrime | ) $                    | TermPrime -> epsilon
+  20     | $ ExprPrime TermPrime ) ExprPrime      | ) $                    | ExprPrime -> epsilon
+  21     | $ ExprPrime TermPrime )                | ) $                    | Match ')'
+  22     | $ ExprPrime TermPrime                  | $                      | TermPrime -> epsilon
+  23     | $ ExprPrime                            | $                      | ExprPrime -> epsilon
+  24     | $                                      | $                      | ACCEPT
+
+  Result: ACCEPTED  |  Errors: 0
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+

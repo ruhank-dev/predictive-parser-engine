@@ -1,0 +1,5 @@
+# Grammar 1: Simple grammar with epsilon productions
+# Tests: epsilon handling, simple FIRST/FOLLOW
+Start -> First Second
+First -> a | epsilon
+Second -> b

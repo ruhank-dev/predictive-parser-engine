@@ -1,0 +1,7 @@
+Grammar is NOT LL(1) - conflicts detected
+
+  Non-Terminal | a                         | b                         | d                         | c                         | $                         |
+  ------------------------------------------------------------------------------------------------------------------------------------------------------
+  Start        | Start->Alpha a            | Start->Alpha a/Start->b   |                           | Start->Alpha a            |                           |
+  Alpha        | Alpha->AlphaPrime         | Alpha->b d AlphaPrime     |                           | Alpha->AlphaPrime         |                           |
+  AlphaPrime   | AlphaPrime->a d AlphaPrim~|                           |                           | AlphaPrime->c AlphaPrime  |                           |

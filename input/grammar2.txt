@@ -1,0 +1,11 @@
+# Grammar 2: Classic expression grammar
+# Tests: direct left recursion removal
+# After transformation:
+#   Expr      -> Term ExprPrime
+#   ExprPrime -> + Term ExprPrime | epsilon
+#   Term      -> Factor TermPrime
+#   TermPrime -> * Factor TermPrime | epsilon
+#   Factor    -> ( Expr ) | id
+Expr -> Expr + Term | Term
+Term -> Term * Factor | Factor
+Factor -> ( Expr ) | id

@@ -1,0 +1,4 @@
+# Invalid strings for grammar1
+a a b
+a
+b b

@@ -1,0 +1,10 @@
+=== After Left Factoring ===
+Stmt -> assign | if Cond then Stmt StmtPrime
+Cond -> id
+StmtPrime -> else Stmt | epsilon
+
+=== After Left Recursion Removal ===
+Stmt -> assign | if Cond then Stmt StmtPrime
+Cond -> id
+StmtPrime -> else Stmt | epsilon
+

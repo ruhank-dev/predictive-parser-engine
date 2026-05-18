@@ -1,0 +1,7 @@
+Grammar is NOT LL(1) - conflicts detected
+
+  Non-Terminal | assign                    | if                        | then                      | id                        | else                      | $                         |
+  --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Stmt        | Stmt->assign              | Stmt->if Cond then Stmt S~|                           |                           |                           |                           |
+  Cond        |                           |                           |                           | Cond->id                  |                           |                           |
+  StmtPrime   |                           |                           |                           |                           | StmtPrime->else Stmt/Stmt~| StmtPrime->epsilon        |

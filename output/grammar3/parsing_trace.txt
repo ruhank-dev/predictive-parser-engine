@@ -1,0 +1,82 @@
+╔══════════════════════════════════════════════════╗
+║  Input: assign                                  ║
+╚══════════════════════════════════════════════════╝
+  Step   | Stack (bottom→top)                     | Remaining Input        | Action
+  -------------------------------------------------------------------------------------------------------------------
+  1      | $ Stmt                                 | assign $               | Stmt -> assign
+  2      | $ assign                               | assign $               | Match 'assign'
+  3      | $                                      | $                      | ACCEPT
+
+  Result: ACCEPTED  |  Errors: 0
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+╔══════════════════════════════════════════════════╗
+║  Input: if id then assign                       ║
+╚══════════════════════════════════════════════════╝
+  Step   | Stack (bottom→top)                     | Remaining Input        | Action
+  -------------------------------------------------------------------------------------------------------------------
+  1      | $ Stmt                                 | if id then assign $    | Stmt -> if Cond then Stmt StmtPrime
+  2      | $ StmtPrime Stmt then Cond if          | if id then assign $    | Match 'if'
+  3      | $ StmtPrime Stmt then Cond             | id then assign $       | Cond -> id
+  4      | $ StmtPrime Stmt then id               | id then assign $       | Match 'id'
+  5      | $ StmtPrime Stmt then                  | then assign $          | Match 'then'
+  6      | $ StmtPrime Stmt                       | assign $               | Stmt -> assign
+  7      | $ StmtPrime assign                     | assign $               | Match 'assign'
+  8      | $ StmtPrime                            | $                      | StmtPrime -> epsilon
+  9      | $                                      | $                      | ACCEPT
+
+  Result: ACCEPTED  |  Errors: 0
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+╔══════════════════════════════════════════════════╗
+║  Input: if id then assign else assign           ║
+╚══════════════════════════════════════════════════╝
+  Step   | Stack (bottom→top)                     | Remaining Input        | Action
+  -------------------------------------------------------------------------------------------------------------------
+  1      | $ Stmt                                 | if id then assign else assign $ | Stmt -> if Cond then Stmt StmtPrime
+  2      | $ StmtPrime Stmt then Cond if          | if id then assign else assign $ | Match 'if'
+  3      | $ StmtPrime Stmt then Cond             | id then assign else assign $ | Cond -> id
+  4      | $ StmtPrime Stmt then id               | id then assign else assign $ | Match 'id'
+  5      | $ StmtPrime Stmt then                  | then assign else assign $ | Match 'then'
+  6      | $ StmtPrime Stmt                       | assign else assign $   | Stmt -> assign
+  7      | $ StmtPrime assign                     | assign else assign $   | Match 'assign'
+  8      | $ StmtPrime                            | else assign $          | StmtPrime -> else Stmt
+  9      | $ Stmt else                            | else assign $          | Match 'else'
+  10     | $ Stmt                                 | assign $               | Stmt -> assign
+  11     | $ assign                               | assign $               | Match 'assign'
+  12     | $                                      | $                      | ACCEPT
+
+  Result: ACCEPTED  |  Errors: 0
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+╔══════════════════════════════════════════════════╗
+║  Input: if id then if id then assign else assign║
+╚══════════════════════════════════════════════════╝
+  Step   | Stack (bottom→top)                     | Remaining Input        | Action
+  -------------------------------------------------------------------------------------------------------------------
+  1      | $ Stmt                                 | if id then if id then assign else assign $ | Stmt -> if Cond then Stmt StmtPrime
+  2      | $ StmtPrime Stmt then Cond if          | if id then if id then assign else assign $ | Match 'if'
+  3      | $ StmtPrime Stmt then Cond             | id then if id then assign else assign $ | Cond -> id
+  4      | $ StmtPrime Stmt then id               | id then if id then assign else assign $ | Match 'id'
+  5      | $ StmtPrime Stmt then                  | then if id then assign else assign $ | Match 'then'
+  6      | $ StmtPrime Stmt                       | if id then assign else assign $ | Stmt -> if Cond then Stmt StmtPrime
+  7      | $ StmtPrime StmtPrime Stmt then Cond if | if id then assign else assign $ | Match 'if'
+  8      | $ StmtPrime StmtPrime Stmt then Cond   | id then assign else assign $ | Cond -> id
+  9      | $ StmtPrime StmtPrime Stmt then id     | id then assign else assign $ | Match 'id'
+  10     | $ StmtPrime StmtPrime Stmt then        | then assign else assign $ | Match 'then'
+  11     | $ StmtPrime StmtPrime Stmt             | assign else assign $   | Stmt -> assign
+  12     | $ StmtPrime StmtPrime assign           | assign else assign $   | Match 'assign'
+  13     | $ StmtPrime StmtPrime                  | else assign $          | StmtPrime -> else Stmt
+  14     | $ StmtPrime Stmt else                  | else assign $          | Match 'else'
+  15     | $ StmtPrime Stmt                       | assign $               | Stmt -> assign
+  16     | $ StmtPrime assign                     | assign $               | Match 'assign'
+  17     | $ StmtPrime                            | $                      | StmtPrime -> epsilon
+  18     | $                                      | $                      | ACCEPT
+
+  Result: ACCEPTED  |  Errors: 0
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+

@@ -1,0 +1,48 @@
+--- Parse tree for: "assign" ---
+  Stmt
+  └── assign
+
+--- Parse tree for: "if id then assign" ---
+  Stmt
+  ├── if
+  ├── Cond
+  │   └── id
+  ├── then
+  ├── Stmt
+  │   └── assign
+  └── StmtPrime
+      └── epsilon
+
+--- Parse tree for: "if id then assign else assign" ---
+  Stmt
+  ├── if
+  ├── Cond
+  │   └── id
+  ├── then
+  ├── Stmt
+  │   └── assign
+  └── StmtPrime
+      ├── else
+      └── Stmt
+          └── assign
+
+--- Parse tree for: "if id then if id then assign else assign" ---
+  Stmt
+  ├── if
+  ├── Cond
+  │   └── id
+  ├── then
+  ├── Stmt
+  │   ├── if
+  │   ├── Cond
+  │   │   └── id
+  │   ├── then
+  │   ├── Stmt
+  │   │   └── assign
+  │   └── StmtPrime
+  │       ├── else
+  │       └── Stmt
+  │           └── assign
+  └── StmtPrime
+      └── epsilon
+
